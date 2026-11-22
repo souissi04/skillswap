@@ -1,3 +1,5 @@
 from django.contrib import admin
+from .models import Echange, Evaluation
 
-# Register your models here.
+admin.site.register(Echange)
+admin.site.register(Evaluation)
