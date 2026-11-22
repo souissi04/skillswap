@@ -1,3 +1,6 @@
 from django.contrib import admin
+from .models import Categorie, Competence, UtilisateurCompetence
 
-# Register your models here.
+admin.site.register(Categorie)
+admin.site.register(Competence)
+admin.site.register(UtilisateurCompetence)
