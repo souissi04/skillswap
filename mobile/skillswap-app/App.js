@@ -1,14 +1,50 @@
 import { ActivityIndicator, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { Ionicons } from '@expo/vector-icons';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 import { AuthProvider, useAuth } from './src/AuthContext';
+import { colors } from './src/theme';
 import LoginScreen from './src/screens/LoginScreen';
 import RegisterScreen from './src/screens/RegisterScreen';
-import HomeScreen from './src/screens/HomeScreen';
+import MesCompetencesScreen from './src/screens/MesCompetencesScreen';
+import AjouterCompetenceScreen from './src/screens/AjouterCompetenceScreen';
+import ProfileScreen from './src/screens/ProfileScreen';
 
 const Stack = createNativeStackNavigator();
+const Tab = createBottomTabNavigator();
+
+function MainTabs() {
+  return (
+    <Tab.Navigator
+      screenOptions={({ route }) => ({
+        tabBarActiveTintColor: colors.primary,
+        tabBarIcon: ({ color, size, focused }) => {
+          const icones = {
+            Competences: focused ? 'school' : 'school-outline',
+            Profil: focused ? 'person' : 'person-outline',
+          };
+          return (
+            <Ionicons name={icones[route.name]} size={size} color={color} />
+          );
+        },
+      })}
+    >
+      <Tab.Screen
+        name="Competences"
+        component={MesCompetencesScreen}
+        options={{ title: 'Mes competences' }}
+      />
+      <Tab.Screen
+        name="Profil"
+        component={ProfileScreen}
+        options={{ title: 'Mon profil' }}
+      />
+    </Tab.Navigator>
+  );
+}
 
 function Navigation() {
   const { user, loading } = useAuth();
@@ -16,7 +52,7 @@ function Navigation() {
   if (loading) {
     return (
       <View style={{ flex: 1, justifyContent: 'center' }}>
-        <ActivityIndicator size="large" color="#4f46e5" />
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
   }
@@ -25,11 +61,18 @@ function Navigation() {
     <NavigationContainer>
       <Stack.Navigator>
         {user ? (
-          <Stack.Screen
-            name="Home"
-            component={HomeScreen}
-            options={{ title: 'SkillSwap' }}
-          />
+          <>
+            <Stack.Screen
+              name="Main"
+              component={MainTabs}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="AjouterCompetence"
+              component={AjouterCompetenceScreen}
+              options={{ title: 'Ajouter une competence' }}
+            />
+          </>
         ) : (
           <>
             <Stack.Screen
