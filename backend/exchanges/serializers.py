@@ -59,3 +59,35 @@ class EvaluationSerializer(serializers.ModelSerializer):
                 "Vous avez deja evalue cet echange."
             )
         return echange
+class EchangeSerializer(serializers.ModelSerializer):
+    demandeur_username = serializers.CharField(
+        source='demandeur.username', read_only=True
+    )
+    receveur_username = serializers.CharField(
+        source='receveur.username', read_only=True
+    )
+    deja_evalue = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Echange
+        fields = [
+            'id', 'demandeur', 'demandeur_username',
+            'receveur', 'receveur_username', 'date', 'statut',
+            'deja_evalue',
+        ]
+        read_only_fields = ['id', 'demandeur', 'date', 'statut']
+
+    def get_deja_evalue(self, obj):
+        request = self.context.get('request')
+        if request is None:
+            return False
+        return Evaluation.objects.filter(
+            echange=obj, evaluateur=request.user
+        ).exists()
+
+    def validate_receveur(self, value):
+        if value == self.context['request'].user:
+            raise serializers.ValidationError(
+                "Vous ne pouvez pas faire un echange avec vous-meme."
+            )
+        return value

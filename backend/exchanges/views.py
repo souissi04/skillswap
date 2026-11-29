@@ -56,7 +56,9 @@ class EchangeActionView(APIView):
 
         echange.statut = self.nouveau_statut
         echange.save()
-        return Response(EchangeSerializer(echange).data)
+        return Response(
+            EchangeSerializer(echange, context={'request': request}).data
+        )
 
 
 class AccepterView(EchangeActionView):

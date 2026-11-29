@@ -21,3 +21,8 @@ export function formatDateCourte(iso) {
   }
   return `${deuxChiffres(d.getDate())}/${deuxChiffres(d.getMonth() + 1)}`;
 }
+// "2026-11-22" -> "22/11/2026"
+export function formatDate(dateIso) {
+  const [annee, mois, jour] = String(dateIso).split('-');
+  return `${jour}/${mois}/${annee}`;
+}

@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import api, { getErrorMessage } from '../api';
 import { colors } from '../theme';
 
 function Bloc({ titre, items }) {
@@ -18,6 +20,30 @@ function Bloc({ titre, items }) {
 
 export default function ProfilUtilisateurScreen({ route, navigation }) {
   const { profil } = route.params;
+  const [envoi, setEnvoi] = useState(false);
+
+  function demanderEchange() {
+    Alert.alert(
+      'Demander un echange',
+      `Envoyer une demande d'echange a @${profil.username} ?`,
+      [
+        { text: 'Annuler', style: 'cancel' },
+        { text: 'Envoyer', onPress: envoyerDemande },
+      ]
+    );
+  }
+
+  async function envoyerDemande() {
+    setEnvoi(true);
+    try {
+      const res = await api.post('/exchanges/', { receveur: profil.id });
+      navigation.navigate('EchangeDetail', { id: res.data.id });
+    } catch (err) {
+      Alert.alert('Erreur', getErrorMessage(err));
+    } finally {
+      setEnvoi(false);
+    }
+  }
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
@@ -41,7 +67,7 @@ export default function ProfilUtilisateurScreen({ route, navigation }) {
       <Bloc titre="Peut enseigner" items={profil.enseigne} />
       <Bloc titre="Veut apprendre" items={profil.veutApprendre} />
 
-            <TouchableOpacity
+      <TouchableOpacity
         style={styles.button}
         onPress={() =>
           navigation.navigate('Chat', {
@@ -54,7 +80,8 @@ export default function ProfilUtilisateurScreen({ route, navigation }) {
       </TouchableOpacity>
       <TouchableOpacity
         style={[styles.button, styles.buttonOutline]}
-        onPress={() => Alert.alert('Bientot', 'Echanges : partie F.')}
+        onPress={demanderEchange}
+        disabled={envoi}
       >
         <Text style={[styles.buttonText, { color: colors.primary }]}>
           Demander un echange
