@@ -9,6 +9,8 @@ import { AuthProvider, useAuth } from './src/AuthContext';
 import { colors } from './src/theme';
 import LoginScreen from './src/screens/LoginScreen';
 import RegisterScreen from './src/screens/RegisterScreen';
+import RechercheScreen from './src/screens/RechercheScreen';
+import ProfilUtilisateurScreen from './src/screens/ProfilUtilisateurScreen';
 import MesCompetencesScreen from './src/screens/MesCompetencesScreen';
 import AjouterCompetenceScreen from './src/screens/AjouterCompetenceScreen';
 import ProfileScreen from './src/screens/ProfileScreen';
@@ -23,6 +25,7 @@ function MainTabs() {
         tabBarActiveTintColor: colors.primary,
         tabBarIcon: ({ color, size, focused }) => {
           const icones = {
+            Recherche: focused ? 'search' : 'search-outline',
             Competences: focused ? 'school' : 'school-outline',
             Profil: focused ? 'person' : 'person-outline',
           };
@@ -32,6 +35,11 @@ function MainTabs() {
         },
       })}
     >
+      <Tab.Screen
+        name="Recherche"
+        component={RechercheScreen}
+        options={{ title: 'Recherche' }}
+      />
       <Tab.Screen
         name="Competences"
         component={MesCompetencesScreen}
@@ -71,6 +79,11 @@ function Navigation() {
               name="AjouterCompetence"
               component={AjouterCompetenceScreen}
               options={{ title: 'Ajouter une competence' }}
+            />
+            <Stack.Screen
+              name="ProfilUtilisateur"
+              component={ProfilUtilisateurScreen}
+              options={{ title: 'Profil' }}
             />
           </>
         ) : (
