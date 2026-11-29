@@ -11,6 +11,8 @@ import LoginScreen from './src/screens/LoginScreen';
 import RegisterScreen from './src/screens/RegisterScreen';
 import RechercheScreen from './src/screens/RechercheScreen';
 import ProfilUtilisateurScreen from './src/screens/ProfilUtilisateurScreen';
+import ConversationsScreen from './src/screens/ConversationsScreen';
+import ChatScreen from './src/screens/ChatScreen';
 import MesCompetencesScreen from './src/screens/MesCompetencesScreen';
 import AjouterCompetenceScreen from './src/screens/AjouterCompetenceScreen';
 import ProfileScreen from './src/screens/ProfileScreen';
@@ -26,6 +28,7 @@ function MainTabs() {
         tabBarIcon: ({ color, size, focused }) => {
           const icones = {
             Recherche: focused ? 'search' : 'search-outline',
+            Messages: focused ? 'chatbubbles' : 'chatbubbles-outline',
             Competences: focused ? 'school' : 'school-outline',
             Profil: focused ? 'person' : 'person-outline',
           };
@@ -39,6 +42,11 @@ function MainTabs() {
         name="Recherche"
         component={RechercheScreen}
         options={{ title: 'Recherche' }}
+      />
+      <Tab.Screen
+        name="Messages"
+        component={ConversationsScreen}
+        options={{ title: 'Messages' }}
       />
       <Tab.Screen
         name="Competences"
@@ -84,6 +92,11 @@ function Navigation() {
               name="ProfilUtilisateur"
               component={ProfilUtilisateurScreen}
               options={{ title: 'Profil' }}
+            />
+            <Stack.Screen
+              name="Chat"
+              component={ChatScreen}
+              options={({ route }) => ({ title: route.params.username })}
             />
           </>
         ) : (

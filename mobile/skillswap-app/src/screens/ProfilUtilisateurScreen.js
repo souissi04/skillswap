@@ -16,7 +16,7 @@ function Bloc({ titre, items }) {
   );
 }
 
-export default function ProfilUtilisateurScreen({ route }) {
+export default function ProfilUtilisateurScreen({ route, navigation }) {
   const { profil } = route.params;
 
   return (
@@ -41,9 +41,14 @@ export default function ProfilUtilisateurScreen({ route }) {
       <Bloc titre="Peut enseigner" items={profil.enseigne} />
       <Bloc titre="Veut apprendre" items={profil.veutApprendre} />
 
-      <TouchableOpacity
+            <TouchableOpacity
         style={styles.button}
-        onPress={() => Alert.alert('Bientot', 'Messagerie : partie E.')}
+        onPress={() =>
+          navigation.navigate('Chat', {
+            userId: profil.id,
+            username: profil.username,
+          })
+        }
       >
         <Text style={styles.buttonText}>Contacter</Text>
       </TouchableOpacity>
